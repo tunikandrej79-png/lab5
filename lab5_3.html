@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Використання CSS для керування розташуванням та позиціонуванням HTML-елементів</title>
+        <style>
+            .container::after { content: " "; display: block; clear: both; }
+            .menu { list-style: none; background-color: #333; }
+            .menu li { float: left; }
+            .menu li a { display: block; text-decoration: none; color: white; padding: 16px; }
+            .menu li a.home { background-color: red; }
+            .menu li a:hover { background-color: #111; }
+            .position_block { width: 170px; height: 170px; margin: 20px; font-size: 20px; text-align: center; vertical-align: top; display: inline-block; line-height: 170px;}
+            .static { position: static; background-color: peachpuff; }
+            .relative { position: relative; background-color: gold; }
+            .sticky { position: sticky; background-color: powderblue; }
+            .absolute { position: absolute; background-color: thistle; }
+            .fixed { position: fixed; background-color: palevioletred; left: 860px;}
+            .float_img img { float: left; width: 32.5%; margin-right: 10px;}
+            .flex-container { display: flex; background-color: dodgerblue; }
+            .flex-container div { flex: 1; background-color: #f1f1f1; margin: 10px; padding: 50px; line-height: 40px; font-size: 20px; text-align: justify;}
+            .flex-container span { float: left; font-size: 400%; width: 0.7em; line-height: 100%; font-family: algerian, courier; }
+            .z-container { position: relative; height: 250px; }
+            .z-container > * { position: absolute; }
+            .z-img { left: 0px; top: -60px; z-index: -1; }
+            .z1 { width: 90%; height: 200px; z-index: 1; left: 0px; top: 20px; border: 2px solid black; }
+            .z2 { width: 70%; height: 60px; z-index: 3; background: lightgray; left: 50px; top: 180px; }
+            .z3 { width: 35%; height: 200px; z-index: 2; background: lightgreen; left: 270px; top: 0px; }
+        </style>
+    </head>
+    <body>
+        <ul class="menu container" id="menu">
+            <li><a class="home" href="#menu">Home</a></li>
+            <li><a href="#position">Position</a></li>
+            <li><a href="#floating">Floating</a></li>
+            <li><a href="#flex">Flex</a></li>
+            <li><a href="#z-index">Z-index</a></li>
+        </ul>
+        
+        <div id="position">
+            <h2>П'ять різних значень властивості position для блоку div</h2>
+            <div class="position_block static">Static</div>
+            <div class="position_block relative">Relative</div>
+            <div class="position_block sticky">Sticky</div>
+            <div class="position_block absolute">Absolute</div>
+            <div class="position_block fixed">Fixed</div>
+        </div>
+        <p>У цьому веб-документі є п’ять блоків з класами .static, .relative, .sticky, .absolute, .fixed.</p>
+        <p>Блок <b>Static</b> з властивістю position: static - він буде займати звичайне (поточне) положення в потоці документа.</p>
+        <p>Блок <b>Relative</b> з властивістю position: relative - його початкове положення в потоці документа буде зміщене від його натурального розташування.</p>
+        <p>Блок <b>Sticky</b> з властивістю position: sticky - він буде прикріплюватися до верхнього краю контейнера, 
+           як тільки його верхній край з’явиться в досяжності при прокрутці; це забезпечить йому "липку" поведінку</p>
+        <p>Блок <b>Absolute</b> з властивістю position: absolute - він випадає з потоку документа і розміщується відносно найближчого батьківського елемента 
+           з нестатичним позиціонуванням, тобто контейнера .container.</p>
+        <p>Блок <b>Fixed</b> з властивістю position: fixed - він буде залишатися на місці незалежно від прокрутки, таким чином left: 780px, що означає, 
+           що він буде відступати від лівого краю вікна на 780 пікселів.</p>
+        </div>
+        <div class="position_block fixed">Fixed</div>
+        <div class="position_block absolute">Absolute</div>
+        <div class="position_block relative" style="left:640px;">Relative</div>
+        <div class="position_block sticky" style="top:0;">Sticky</div>
+        <div class="position_block static">Static</div>
+        <div id="floating" class="float_img container">
+            <h2>Використання float для розташування зображень в потоці одне за одним</h2>
+            <p>Плаваючі зображення одне за одним:</p>
+            <img src="img_terre.jpg" alt="Берег моря">
+            <img src="img_forest.jpg" alt="Міст у лісі">
+            <img src="img_lights.jpg" alt="Північне сяйво">
+        </div>
+        <br>
+        <h2>Гнучкі блоки, стилізація першої літери абзацу та встановлення її плаваючою зліва</h2>
+        <div class="flex-container">
+            <div><span>H</span>ere, the first letter of this text is embedded in a span element with the following parameters: a width of the span element is 0.7 of 
+            the current font size, the font-size of the span element is 400% and the line-height is 100%, 
+            the font of the letter in the span will be in "Algerian"</div>
+            <div><span>T</span>ут перша літера цього тексту вбудована в елемент span із такими параметрами: ширина елемента span дорівнює 0.7 розміру поточного шрифту, 
+            розмір шрифту font-size елемента span становить 400%, а висота рядка line-height становить 100%, 
+            шрифт літери в елементі span буде типу "Algerian"</div>
+            </div>
+        <p>Спробуйте змінити розмір вікна браузера, щоб побачити гнучкий макет.</p>
+        <div id="z-index">
+            <h2>Вплив z-index на розташування елементів</h2>
+            <p>Елемент із більшим порядком стека (z-index) завжди знаходиться вище елемента з нижчим порядком стека (z-index).</p>
+            <div class="z-container">
+                <img class="z-img" src="img_tree.png" alt="Дерево">
+                <div class="z1">Чорний блок (z-index: 1)</div>
+                <div class="z2">Сірий блок (z-index: 3)</div>
+                <div class="z3">Зелений блок (z-index: 2)</div>
+            </div>
+        </div>
+        <p>Задані блоки будуть розташовані один над одним у зазначених позиціях: чорний блок на початку розділу по всій ширині екрана, сірий блок знизу посередині та 
+           зелений блок праворуч зверху позаду сірого блока.</p>
+        <p>Зображення дерева буде позаду всіх елементів.</p>
+        <p>Зелений блок розташований праворуч через заданий параметр <code>left: 270px</code>, що зміщує його вправо.</p>
+        <p>Сірий блок розташований нижче посередині, оскільки його позиція визначена параметрами <code>left: 50px</code> і <code>top: 180px</code>.</p>
+        <p>Чорний блок розташований у верхній частині, так як його позиція задана параметрами <code>left: 0px</code> і <code>top: 20px</code>.</p>
+        <p>Зображення дерева має найменший z-index і розташоване позаду всіх елементів.</p>
+    </body>
+</html>
