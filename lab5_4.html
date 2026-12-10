@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Макет веб-сайта</title>
+        <style>
+            * { box-sizing: border-box; }
+            body { font-family: Arial, sans-serif; padding: 10px; background-color: #f1f1f1; }
+            .header { padding: 30px; background: white; text-align: center; }
+            .header h1 { font-size: 50px; }
+            .nav { overflow: hidden; background-color: #333; } 
+            .nav a { float: left; display: block; color: #f2f2f2; text-align: center; padding: 14px 16px; text-decoration: none;}
+            .nav a:hover { background-color: #ddd; color: black; }
+            .leftcolumn { width: 75%; float: left; }
+            .rightcolumn { width: 25%; float: left; padding-left: 20px;}
+            .row:after { content: ""; display: table; clear: both; }
+            .card { background-color: white; padding: 20px; margin-top: 20px;}
+            .leftcolumn .card h2 { text-transform: uppercase; }
+            .space_img { background-color: #aaa; width: 100%; padding: 20px; }
+            .space_img.big { height: 200px; }
+            .space_img.small { height: 80px; }
+            .footer { padding: 20px; margin-top: 20px; text-align: center; background: #ddd; }
+            @media screen and (max-width: 900px) { .leftcolumn, .rightcolumn { width: 100%; float: none; padding-left: 0px;} }
+            @media screen and (max-width: 500px) { .nav a { float: none; width: 100%;} }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Макет веб-сайту</h1>   
+            <p>Змініть розмір вікна браузера, щоб побачити ефект.</p>
+        </div>
+        <div class="nav">
+            <a href="#">Посилання 1</a>
+            <a href="#">Посилання 2</a>
+            <a href="#">Посилання 3</a>
+            <a href="#">Посилання 4</a>
+           <a href="#" style="float:right;">Посилання 5</a>
+        </div>
+        <div class="row">
+            <div class="leftcolumn">
+                <div class="card">
+                    <h2>Назва заголовка 1</h2>
+                    <h5>Опис заголовка, дата завантаження</h5>
+                    <div class="space_img big">Зображення</div>
+                    <p>Якийсь текст...</p>
+                    <p>Використовуючи код CSS, ми створили адаптивний макет веб-сайту, який змінюється між двома стовпцями та стовпцями повної ширини залежно 
+                       від ширини екрана. Якщо ширина екрана менше 900 пікселів, два стовпці розміщуються один під одним, а не поруч. Якщо ширина екрана менше 
+                       500 пікселів, навігаційні посилання розміщуються одне під одним, а не поруч.</p>
+                </div>
+                <div class="card">
+                    <h2>Назва заголовка 2</h2>
+                    <h5>Опис заголовка, дата завантаження</h5>
+                    <div class="space_img big">Зображення</div>
+                    <p>Якийсь текст...</p>
+                     <p>Основний вміст — це найбільша та найважливіша частина сайту. Вміст зазвичай подається з різною шириною стовпців, при цьому більшість 
+                        місця зарезервовано для основного вмісту. Побічний вміст (якщо такий є) часто використовується як альтернативна навігація або 
+                        для визначення інформації, що стосується основного вмісту.</p>
+                </div>
+            </div>
+            <div class="rightcolumn">
+                <div class="card">
+                     <h2>Про мене</h2>
+                     <div class="space_img small">Зображення</div>
+                     <p>Деякий текст про мене та про можливості застосування CSS...</p>
+                </div>
+                <div class="card">
+                    <h3>Популярний пост</h3>
+                    <div class="space_img"><p>Зображення 1</p></div>
+                    <div class="space_img"><p>Зображення 2</p></div>
+                    <div class="space_img"><p>Зображення 3</p></div>
+                </div>
+                <div class="card">
+                    <h3>Follow Me</h3>
+                    <p>Деякий текст для заохочення...</p>
+                </div>
+            </div>
+    </div>
+    <div class="footer">
+        <h2>Нижній колонтитул</h2>
+    </div>
+    </body>
+</html>
