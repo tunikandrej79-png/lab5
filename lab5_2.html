@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Керування взаємним розташуванням HTML-елементів</title>
+        <style>
+            * { box-sizing: border-box; } /* */
+            .container::after { content: " "; display: block; clear: both; }
+            .header, .footer { background-color: gray; color: white; padding: 15px; }
+            .footer { clear: both; }
+            body { background-color: white; }
+            .sidebar { float: left; width: 12%; padding: 15px; }
+            .sidebar ul { list-style: none; margin: 0; padding: 0; }
+            .sidebar li a { display: block; text-decoration: none; padding: 8px; margin: 4px; background-color: #33b5e5; color: white; }
+            .sidebar a:hover { background-color: #0099cc; }
+            .content { float: left; width: 88%; padding: 15px;}
+            .float { font-size: large; }
+            .float img { width: 170px; }
+            .float_left img { float: left; margin-right: 15px; }
+            .float_right img { float: right; }
+            .float_none img { float: none; }
+            .case_border { padding: 10px; border: 3px solid; }
+            .border1 { border-color: green; float: left; }
+            .border2 { border-color: blue; float: left; }
+            .border3 { border-color: red; }
+            .clear { clear: left; }
+            .row div { float: left; padding: 40px; font-size: large; font-weight: bold; }
+            .row .r1 { background-color: red; }
+            .row .r2 { background-color: yellow; }
+            .row .r3 { background-color: green; }
+            .row .r4 { background-color: grey; }
+            .row_2 div { width: 25%; text-align: center; }
+            .overflow { float: left; width: 240px; height: 83px; background-color: coral; border: 1px solid; margin-right: 10px; }
+            .over-vivsible { overflow: visible; }
+            .over-hidden { overflow: hidden; }
+            .over-scroll { overflow: scroll; }
+            .over-auto { overflow: auto; }
+            .columns { column-count: 2; }
+            .columns_box { width: 100%; padding: 5px; border: 3px solid #4CAF50; }
+            .columns_box_img { width: 170px; float: right; }
+            .second_column { overflow: auto; }
+            .no_overflow { overflow: visible; } 
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Керування взаємним розташуванням HTML-елементів</h1>
+        </div>
+        <div class="sidebar">
+            <ul>
+                <li><a href="#float">Властивість float</a></li>
+                <li><a href="#clear">Скидання float</a></li>
+                <li><a href="#row">Розташування в ряд</a></li>
+                <li><a href="#overflow">Властивість overflow</a></li>
+                <li><a href="#columns">Властивість colums</a></li>
+                <li><a href="#conclusion">Заключення</a></li>
+            </ul>
+        </div>
+        <div class="content">
+            <h2 id="float">Властивість float: left, right, none</h2>
+            <p class="float float_left">
+            <img src="img_forest.jpg" alt="Міст у лісі">
+                В CSS можна задавати для HTML-елементів так званий режим плавання та 
+               створювати за рахунок цього плаваючі елементи. Режим плавання задається властивістю float. Його введення дозволяє зміщувати елемент ліворуч 
+               або праворуч, а також викликає обтікання цього елемента навколишнім контентом, зазвичай текстом.
+               У загальному випадку властивість float переміщає елемент (поплавок) якнайдалі 
+               вліво або вправо, дозволяючи наступному контенту його обтікати. У своєму найпростішому використанні властивість float можна використовувати для 
+               визначення обтікання текста навколо зображень. В CSS саме властивість float визначає, як елемент має плавати (розміщуватися) всередині свого контейнера 
+               відносно іншого контенту. Властивість float використовується для розміщення та форматування вмісту, наприклад зображення може бути 
+               розташоване ліворуч або праворуч відносно тексту в контейнері.
+            </p>
+            <p class="float float_right">
+            <img src="img_forest.jpg" alt="Міст у лісі">
+                В CSS можна задавати для HTML-елементів так званий режим плавання та 
+               створювати за рахунок цього плаваючі елементи. Режим плавання задається властивістю float. Його введення дозволяє зміщувати елемент ліворуч 
+               або праворуч, а також викликає обтікання цього елемента навколишнім контентом, зазвичай текстом.
+               У загальному випадку властивість float переміщає елемент (поплавок) якнайдалі 
+               вліво або вправо, дозволяючи наступному контенту його обтікати. У своєму найпростішому використанні властивість float можна використовувати для 
+               визначення обтікання текста навколо зображень. В CSS саме властивість float визначає, як елемент має плавати (розміщуватися) всередині свого контейнера 
+               відносно іншого контенту. Властивість float використовується для розміщення та форматування вмісту, наприклад зображення може бути 
+               розташоване ліворуч або праворуч відносно тексту в контейнері.
+            </p>
+            <p class="float float_none">
+            <img src="img_forest.jpg" alt="Міст у лісі">
+                В CSS можна задавати для HTML-елементів так званий режим плавання та 
+               створювати за рахунок цього плаваючі елементи. Режим плавання задається властивістю float. Його введення дозволяє зміщувати елемент ліворуч 
+               або праворуч, а також викликає обтікання цього елемента навколишнім контентом, зазвичай текстом.
+               У загальному випадку властивість float переміщає елемент (поплавок) якнайдалі 
+               вліво або вправо, дозволяючи наступному контенту його обтікати. У своєму найпростішому використанні властивість float можна використовувати для 
+               визначення обтікання текста навколо зображень. В CSS саме властивість float визначає, як елемент має плавати (розміщуватися) всередині свого контейнера 
+               відносно іншого контенту. Властивість float використовується для розміщення та форматування вмісту, наприклад зображення може бути 
+               розташоване ліворуч або праворуч відносно тексту в контейнері.
+            </p>
+            <h2 id="clear">Скидання float для очищення плавання в макеті за допомогою clear</h2>
+            <h3>Без clear</h3>
+            <div class="border1 case_border">Перший блок</div>
+            <div class="border2 case_border">Блок 2</div>
+            <div class="border3 case_border">Блок 3</div>
+            <p>Зверніть увагу, що div2 стоїть після div1 в коді HTML. Однак, оскільки плаваючий div1 в потоці розташовується ліворуч, текст div2 обтікає текст div1.</p>
+            <h3>З clear для div2</h3>
+            <div class="container">
+                <div class="border1 case_border">Перший блок</div>
+                <div class="border2 case_border clear">Блок 2</div>
+                <div class="border3 case_border">Блок 3</div>
+            </div>
+            <h3>З clear для div2 та div3</h3>
+            <div class="border1 case_border">Перший блок</div>
+            <div class="border2 case_border clear">Блок 2</div>
+            <div class="border3 case_border clear">Блок 3</div>
+            <br>
+            <h2 id="row">Розташування в ряд елементів один за одним за допомогою float</h2>
+            <p>Розташування плаваючих один за одним блоків в ряд за допомогою float-left</p>
+            <div class="row container">
+                <div class="r1">Блок 1</div>
+                <div class="r2">Блок 2</div>
+                <div class="r3">Блок 3</div>
+                <div class="r4">Широкий блок</div>
+            </div>
+            <p>Розташування плаваючих блоків фіксованого розміру на всю ширину вікна браузера</p>
+            <div class="row row_2 container">
+                <div class="r1">Блок 1</div>
+                <div class="r2">Блок 2</div>
+                <div class="r3">Блок 3</div>
+                <div class="r4">Широкий блок</div>
+            </div>
+            <br>
+            <h2 id="overflow">Властивість overflow: visible, hidden, scroll, auto</h2>
+            <div class="container">
+                <div class="overflow over-vivsible">
+                    Властивість overflow визначає, як слід поводитися контенту, що виходить за межі елемента, в якому він розташовується; 
+                    вона дозволяє керувати відображенням контенту за межами області видимості контейнера
+                </div>
+                <div class="overflow over-hidden">
+                    Властивість overflow визначає, як слід поводитися контенту, що виходить за межі елемента, в якому він розташовується; 
+                    вона дозволяє керувати відображенням контенту за межами області видимості контейнера
+                </div>
+                <div class="overflow over-scroll">
+                    Властивість overflow визначає, як слід поводитися контенту, що виходить за межі елемента, в якому він розташовується; 
+                    вона дозволяє керувати відображенням контенту за межами області видимості контейнера
+                </div>
+                <div class="overflow over-auto">
+                    Властивість overflow визначає, як слід поводитися контенту, що виходить за межі елемента, в якому він розташовується; 
+                    вона дозволяє керувати відображенням контенту за межами області видимості контейнера
+                </div>
+            </div>
+            <br><br>
+            <h2 id="columns">Властивість columns</h2>
+            <div class="columns">
+                <div class="columns_box no_overflow">
+                    Без overflow<img class="columns_box_img" src="img_forest.jpg" alt="Міст у лісі">
+                </div>
+                <div class="columns_box second_column">
+                    З overflow<img class="columns_box_img" src="img_forest.jpg " alt="Міст у лісі">
+                </div>
+            </div>
+            <h2 id="conclusion">Заключення</h2>
+            <p>Наведена інформація надана для поліпшення розуміння та ефективного використання CSS у веб-дизайні, 
+                особливий акцент робиться на керуванні взаємним розташуванням HTML-елементів, 
+                на розгляді інструментів для створення гнучких та привабливих макетів з інтуїтивно зрозумілим розташуванням елементів на веб-сторінці.</p> 
+        </div>
+        <div class="footer">
+            <p>Для кращого вивчення матеріалу рекомендується змінювати розмір вікна браузера</p>
+        </div>
+    </body>
+</html>
