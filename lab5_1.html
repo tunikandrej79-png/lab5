@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Властивість Display</title>
+    <style>
+        ul.menu { list-style: none; background-color: #333; }
+        ul.menu li { padding: 10px; }
+        ul.horizontal li { line-height: 45px;}
+        ul.menu li a { color: white; text-decoration: none; font-size: 20px; padding: 10px; }
+        ul.menu li a:hover { background-color: #111; }
+        ul.menu-block li { display: block; }
+        ul.menu-inline li { display: inline; }
+        ul.menu-inline-block li { display: inline-block; padding: 15px;}
+        .aqua span { height: 100px; width: 100px; background-color: aqua; border: red solid 1px; padding: 5px;}
+        .block span { display: block; }
+        .inline span { display: inline; }
+        .inline-block span { display: inline-block; }
+        img.center { display: block; margin: auto; width: 20%; border: red solid; }
+        .text { text-align: center; width: 20%; border: red solid; margin: auto; }
+        .box { display: inline-block; width: 120px; border: 3px solid grey; padding: 20px 5px 5px 5px; margin-right: 10px; }
+        .box img { display: block; width: 100%; }
+        .box button { width: 100%; }
+    </style>
+</head>
+<body>
+    <h1>Розгляду застосування властивості display для стилізації HTML-елментів</h1>
+    <h2>Різні значення властивості display</h2>
+    <p>Застосування display для відображення списку як блокових елементів</p>
+    <ul class="menu menu-block">
+        <li><a href="https://www.w3schools.com/html/" target="_blank">HTML</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank">CSS</a></li>
+        <li><a href="https://www.w3schools.com/js/" target="_blank">JavaScript</a></li>
+    </ul>
+    <p>Застосування display для відображення списку посилань у вигляді горизонтального меню</p>
+    <ul class="menu menu-inline horizontal">
+        <li><a href="https://www.w3schools.com/html/" target="_blank">HTML</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank">CSS</a></li>
+        <li><a href="https://www.w3schools.com/js/" target="_blank">JavaScript</a></li>
+    </ul>
+    <p>Застосування display для відображення списку посилань як inline-block</p>
+    <ul class="menu menu-inline-block">
+        <li><a href="https://www.w3schools.com/html/" target="_blank">HTML</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank">CSS</a></li>
+        <li><a href="https://www.w3schools.com/js/" target="_blank">JavaScript</a></li>
+    </ul>
+    <h2>Властивість display для рядкових елементів</h2>
+    <h3>display: inline</h3>
+    <p class="aqua inline">Властивість display визначає, як елемент повинен бути відображений на сторінці, та вказує на тип відображення елемента, який може мати <span>значення</span>
+        <span>block</span>, inline, inline-block, none, flex, grid і тому подібні</p>
+    <h3>display: inline-block</h3>
+    <p class="aqua inline-block">Властивість display визначає, як елемент повинен бути відображений на сторінці, та вказує на тип відображення елемента, який може мати <span>значення</span>
+        <span>block</span>, inline, inline-block, none, flex, grid і тому подібні</p>
+    <h3>display: block</h3>
+    <p class="aqua block">Властивість display визначає, як елемент повинен бути відображений на сторінці, та вказує на тип відображення елемента, який може мати <span>значення</span>
+        <span>block</span>, inline, inline-block, none, flex, grid і тому подібні</p>
+    <h2>Центрування зображення</h2>
+    <img class="center" src="img_terre.jpg" alt="Скала на берегу моря">
+    <div class="text">Щоб відцентрувати зображення, слід зробити його блочним за допомогою display:block та встановити для його відступів
+         margin:auto</div>
+    <h2>Різниця між display:none та visiblity:hidden</h2>
+    <h3>visibility: hidden приховує елемент, але він все одно займає місце в макеті</h3>
+    <h3>display: none видаляє елемент із документа. Він не займає місця</h3>
+    <div class="box" id="box1">
+        <img src="img_terre.jpg" alt="Скала на берегу моря">
+        <button onclick="document.getElementById('box1').style.display='none'">Видалити</button>
+    </div>
+    <div class="box" id="box2">
+        <img src="img_lights.jpg" alt="Північне сяйво">
+        <button onclick="document.getElementById('box2').style.visibility='hidden'">Приховати</button>
+    </div>
+    <div class="box">
+        <img src="img_forest.jpg" alt="Ліс">
+        <button onclick="document.getElementById('box1').style.display = 'inline-block'; 
+        document.getElementById('box2').style.visibility = 'visible'">Скинути все</button>
+    </div>
+</body>
+</html>
