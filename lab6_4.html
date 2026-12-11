@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Перевірка чисел</title>
+        <script>
+            function checkin() {
+                let text = document.getElementById("number").value;
+                let n = Number(text.replace(",", "."));
+                let message = document.getElementById("result");
+                if (text.trim() === "" || isNaN(n) || n < 1 || n > 10) {
+                    message.innerHTML = "Введення неприйнятне";
+                } else {
+                    message.innerHTML = "Введення прийнятне";
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <h1>Введіть число від 1 до 10</h1>
+        <input type="text" id="number">
+        <button onclick="checkin()">Перевірити</button>
+        <p id="result"></p>
+    </body>
+</html>
