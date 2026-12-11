@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Веб-сторінка для реєстрації</title>
+        <script>
+            function nameinit () {
+                let name = prompt("Введіть своє ім'я", "Андрій");
+                if(name !== null && name.trim() !== "") {
+                    document.getElementById('hellotext').innerHTML = "Привіт, " + name + 
+                    "! Введіть своє ім'я з прізвищем та свій вік?";
+                    document.getElementById("fullname").value = name;
+                }
+            }
+            function checkform() {
+                let inputname = document.getElementById("fullname");
+                let inputage = document.getElementById("age");
+                if(inputname.value === "") {
+                    alert("Поле з ім'ям повинне бути заповнене");
+                    let firstname = prompt("Введіть Ваше ім'я");
+                    let lastname = prompt("Введіть Ваше прізвище");
+                    if(firstname !== null && lastname !== null) {
+                        inputname.value = firstname + " " + lastname;
+                    }
+                }
+                if(inputage.value === "") {
+                    alert("Поле з віком повинне бути заповнене");
+                }
+                if(inputname.value === "" || inputage.value === "") {
+                    return false;
+                }
+                else {
+                    return true;
+                }
+            }
+        </script>
+    </head>
+    <body onload="nameinit()">
+        <h1>Реєстрація</h1>
+        <p id="hellotext"></p>
+        <form action="https://www.w3schools.com/action_page.php" onsubmit="return checkform()" target="_blank">
+            <label>Ім'я з прізвищем:</label>
+            <input type="text" id="fullname" name="fullname">
+            <br><br>
+            <labeL>Вік:</labeL>
+            <input type="text" id="age" name="age">
+            <br><br>
+            <input type="submit" value="Реєстрація">
+        </form>
+    </body>
+</html>
