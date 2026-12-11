@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Об'єм циліндра</title>
+        <script>
+            function calcvolume() {
+                let r = parseFloat(document.getElementById("radius").value);
+                let h = parseFloat(document.getElementById("height").value);
+                if (isNaN(r) || isNaN(h) || r < 0 || h < 0) {
+                    document.getElementById("volume").value = "";
+                    return;
+                }
+                let v = Math.PI * r * r * h;
+                document.getElementById("volume").value = v.toFixed(2);
+            }
+        </script>
+    </head>
+    <body>
+        <h1>Об'єм циліндра</h1>
+        <form>
+            <label>Радіус:</label>
+            <input type="number" id="radius">
+            <br><br>
+            <label>Висота:</label>
+            <input type="number" id="height">
+            <br><br>
+            <label>Об'єм циліндра:</label>
+            <input type="text" readonly id="volume" onfocus="calcvolume()">
+        </form>
+    </body>
+</html>
