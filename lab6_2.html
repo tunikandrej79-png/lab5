@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>JavaScript</title>
+        <script>
+            function changetext(id) {
+                document.getElementById(id).innerHTML = "ці зміни відбулися як реакція на подію клацання мишкою.";
+            }
+            function graybackground(id) {
+                document.getElementById(id).style.background = "gray";
+            }
+            function changesentence(id) {
+                document.getElementById(id).innerHTML = "Розміщення скриптів у нижній частині елемента body покращує швидкість відображення," + 
+                "оскільки інтерпретація скриптів уповільнює відображення веб-сторінки";
+            }
+            function showtime(id) {
+                document.getElementById(id).innerHTML = new Date();
+            }
+            function changetime(id) {
+                document.getElementById(id).innerHTML = "Упс! Натисни ще раз кнопку";
+            }
+            function turnon(id) {
+                document.getElementById(id).src = "pic_bulbon.gif";
+            }
+            function turnoff(id) {
+                document.getElementById(id).src = "pic_bulboff.gif";
+            }
+            function bigtext(id) {
+                document.getElementById(id).style.fontSize = "26px";
+            }
+            function smalltext(id) {
+                document.getElementById(id).style.fontSize = "16px";
+            }
+            function hidetext(id) {
+                document.getElementById(id).style.display = "none";
+            }
+            function showtext(id) {
+                document.getElementById(id).style.display = "block";
+            }
+        </script>
+    </head>
+    <body>
+        <h1>Прості дії з JavaScript</h1>
+        <p><span onclick="changetext('text2')">Демонстрація використання JavaScript:</span>
+           <span id="text2" onclick="graybackground('text2')"></span>
+        </p>
+        <p id="p2" onclick="changetext('p2')">Скрипти можуть бути розміщені в розділах body або head або одночасно в обох цих розділах HTML-сторінки.</p>
+        <button onclick="changesentence('p2')">Змінити речення</button>
+        <button onclick="showtime('time')">Відобразити час</button>
+        <p id="time" onclick="changetime('time')"></p>
+        <h2>Що ще може робити JavaScript?</h2>
+        <p>JavaScript може змінювати значення атрибутів HTML, наприклад атрибута src, що визначає джерело зображення.</p>
+        <button onclick="turnon('bulb')">Включити світло</button>
+        <img id="bulb" src="pic_bulboff.gif" alt="Лампочка">
+        <button onclick="turnoff('bulb')">Вимкнути світло</button>
+        <h2>Що ще може робити JavaScript?</h2>
+        <p id="text">JavaScript може змінювати стиль елемента HTML та приховувати його.</p>
+        <button onclick="bigtext('text')">Збільш текст</button>
+        <button onclick="smalltext('text')">Зменш текст</button>
+        <button onclick="hidetext('text')">Приховай текст</button>
+        <button onclick="showtext('text')">Відобрази текст</button>
+        <script>
+            document.getElementById('text2').innerHTML = "ця частина речення вставлена за допомогою JavaScript";
+            document.getElementById('text2').style.background = "yellow";
+        </script>
+    </body>
+</html>
