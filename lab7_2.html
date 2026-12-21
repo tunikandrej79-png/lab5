@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Вибір жанрів музики</title>
+    </head>
+    <body>
+        <h1>Вибір теми сторінки та музичних жанрів</h1>
+        <form id="form" action="https://www.w3schools.com/action_page.php" target="_blank">
+            <label><b>Виберіть кольорову тему:</b></label>
+            <select id="theme" name="theme">
+                <option value="white">White</option>
+                <option value="black">Black</option>
+                <option value="blue">Blue</option>
+                <option value="purple">Purple</option>
+                <option value="yellow">Yellow</option>
+                <option value="lime">Lime</option>
+            </select>
+            <p></p>
+            <fieldset>
+                <legend><b>Вибір музичних жанрів:</b></legend>
+                <label>Виберіть декілька жанрів музики:</label><br>
+                <select multiple size="4" id="genres" name="genres">
+                    <option selected>R&amp;B</option>
+                    <option>Jazz</option>
+                    <option>Blues</option>
+                    <option>New Age</option>
+                    <option>Rock</option>
+                    <option>Pop</option>
+                </select>
+                <br>
+                <label>Вибрано жанрів:</label><br>
+                <textarea rows="1" cols="2" id="count" name="count" readonly>1</textarea><br>
+                <input type="submit" value="Відправити">
+            </fieldset>
+        </form>
+        <script>
+            document.getElementById('theme').onchange = function () {
+                switch(this.value) {
+                    case "white":
+                        document.body.style.backgroundColor = "white";
+                        document.body.style.color = "black";
+                        break;
+                    case "black":
+                        document.body.style.backgroundColor = "black";
+                        document.body.style.color = "white";
+                        break;
+                    case "blue":
+                        document.body.style.backgroundColor = "blue";
+                        document.body.style.color = "yellow";
+                        break;
+                    case "purple":
+                        document.body.style.backgroundColor = "purple";
+                        document.body.style.color = "white";
+                        break;
+                    case "yellow":
+                        document.body.style.backgroundColor = "yellow";
+                        document.body.style.color = "darkgray";
+                        break;
+                    case "lime":
+                        document.body.style.backgroundColor = "lime";
+                        document.body.style.color = "purple";
+                        break;
+                }
+            }
+            document.getElementById('form').addEventListener("click", function() {
+                const options = document.getElementById('genres').options;
+                let count = 0;
+                for (let i = 0; i < options.length; i++) {
+                    if (options[i].selected) {
+                        count++;
+                    }
+                }
+                document.getElementById('count').value = count;
+            });
+        </script>
+    </body>
+</html>
