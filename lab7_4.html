@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Календар</title>
+        <style>
+            table { border-collapse: collapse; margin-top: 15px;}
+            th, td { border: 1px solid black; width: 30px; height: 24px; text-align: center; }
+            th { background-color: lightgray; }
+            td { cursor: pointer; }
+        </style>
+    </head>
+    <body>
+        <h1>Календар на вказаний місяць</h1>
+        <label>Місяць:</label>
+        <input type="number" id="month" size="4" min="1" max="12" value="12">
+        <label>Рік:</label>
+        <input type="number" id="year" size="5" value="2022" min="1900" max="2100">
+        <table id="calendar"></table>
+        <script>
+            const monthInput = document.getElementById('month');
+            const yearInput = document.getElementById('year');
+            const table = document.getElementById('calendar');
+            function buildcalendar() {
+                const month = Number(monthInput.value);
+                const year = Number(yearInput.value);
+                const min_month = 1;
+                const max_month = 12;
+                const min_year = 1900;
+                const max_year = 2100;
+                if (!Number.isInteger(month) || month < min_month || month > max_month || !Number.isInteger(year) || year < min_year || year > max_year) {
+                    table.innerHTML = "";
+                    return;
+                }
+                const firstweekday = (new Date(year, month-1, 1).getDay() + 6) % 7;
+                const daysinmonth = new Date(year, month, 0).getDate();
+                let tab_html = "<tr><th>ПН</th><th>ВТ</th><th>СР</th><th>ЧТ</th><th>ПТ</th><th>СБ</th><th>НД</th></tr>";
+                let day = 1 - firstweekday;
+                while (day <= daysinmonth) {
+                    tab_html += "<tr>";
+                    let col = 0;
+                    while (col < 7) {
+                        if (day >= 1 && day <= daysinmonth) {
+                            tab_html += "<td>" + day + "</td>";
+                        }
+                        else {
+                            tab_html += "<td></td>";
+                        }
+                        day++;
+                        col++;
+                    }
+                    tab_html += "</tr>";
+                }
+                table.innerHTML = tab_html;
+            }
+            monthInput.addEventListener("input", buildcalendar);
+            yearInput.addEventListener("input", buildcalendar);
+            table.addEventListener("click", (event) => {
+                if (event.target.tagName === "TD" && event.target.textContent !== "") {
+                    event.target.style.backgroundColor = "red";
+                }
+            });
+            buildcalendar();
+        </script>
+    </body>
+</html>
