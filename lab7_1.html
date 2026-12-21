@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Веб-форма з балами</title>
+    </head>
+    <body>
+        <h2>Зареєструйте свою оцінку з балами</h2>
+        <form action="https://www.w3schools.com/action_page.php" target="_blank">
+            <label>Введіть отримані бали:</label>
+            <input type="text" value="0" id="score" name="score" oninput="showresult()"><br>
+            <label>Отримана оцінка:</label><br>
+            <textarea rows="1" readonly id="result" name="result">Немає оцінки</textarea><br>
+            <input type="submit" value="Відправити">
+        </form>
+        <script>
+            function showresult() {
+                const score = Number(document.getElementById('score').value);
+                const result = document.getElementById('result');
+
+                const min_satisfactory = 60;
+                const min_good = 75;
+                const min_excellent = 90;
+
+                if(score < min_satisfactory) {
+                    result.value = "Незадовільно";
+                    result.style.backgroundColor = "tomato";
+                }
+                else if (score < min_good) {
+                    result.value = "Задовільно";
+                    result.style.backgroundColor = "yellow";
+                }
+                else if (score < min_excellent) {
+                    result.value = "Добре";
+                    result.style.backgroundColor = "lightgreen";
+                }
+                else {
+                    result.value = "Відмінно";
+                    result.style.backgroundColor = "deepskyblue";
+                }
+            }
+        </script>
+    </body>
+</html>
