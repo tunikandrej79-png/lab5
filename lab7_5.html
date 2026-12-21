@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Таблиця зі значеннями різних функцій</title>
+        <style>
+            .layout { display: flex; gap: 200px; align-items: flex-start; }
+            table { border-collapse: collapse; text-align: center;}
+            th, td { border: 1px solid black; padding: 2px 6px; }
+            th { background-color: lightgray; }
+            .message { position: relative; display: flex; align-items: center; gap: 15px; border-radius: 8px; width: 180px; padding: 20px; margin-bottom: 15px; }
+            .message img { width: 24px; }
+            .warning { background-color: red; }
+            .chat { background-color: cyan; margin-left: 220px; }
+            .close { position: absolute; top: 2px; right: 8px; cursor: pointer; }
+        </style>
+    </head>
+    <body>
+        <h1>Приклад створення таблиці зі значеннями різних функцій</h1>
+        <label>Введіть верхню межу цілих значень, що розглядаються:</label>
+        <input type="text" id="max" size="3" value="15">
+        <button id="button">Згенерувати таблицю</button>
+        <h3>Таблиця зі значеннями функцій:</h3>
+        <div class="layout">
+            <table id="table"></table>
+            <div id="chat"></div>
+        </div>
+        <script>
+            const maxinput = document.getElementById('max');
+            const table = document.getElementById('table');
+            function displayMessage(text, type) {
+                const message = document.createElement('div');
+                message.className = "message " + type;
+                const icon = document.createElement('img');
+                icon.src = type + ".png";
+                icon.alt = type;
+                const span = document.createElement('span');
+                span.textContent = text;
+                const close = document.createElement('span');
+                close.className = 'close';
+                close.textContent = 'x';
+                close.addEventListener("click", () => message.remove());
+                message.append(icon, span, close);
+                document.getElementById('chat').append(message);
+            }
+            displayMessage("Натисніть кнопку для побудови таблиці!", "warning");
+            document.getElementById('button').addEventListener("click", () => {
+                const max = Number(maxinput.value);
+                const min_limit = 1;
+                if(!Number.isInteger(max) || max < min_limit) {
+                    displayMessage("Введіть ціле число, не менше 1!", "warning");
+                    return;
+                }
+                let html_tab = "<tr><th>Число</th><th>Квадрат</th><th>Корінь</th><th>Синус</th><th>Факторіал</th></tr>";
+                let factorial = 1;
+                for(let i = 1; i <= max; i++) {
+                    factorial *= i;
+                    const sqrt = Math.sqrt(i).toPrecision(4);
+                    const sin = Math.sin(i).toPrecision(3);
+                    const fact = factorial < 1e8 ? factorial : factorial.toPrecision(4);
+                    html_tab += "<tr><td>" + i + "</td><td>" + i * i + "</td><td>" + sqrt + "</td><td>" + sin + "</td><td>" + fact + "</td></tr>";
+                }
+                table.innerHTML = html_tab;
+                displayMessage("Таблиця побудована для " + max + " рядків", "chat");
+            });
+        </script>
+    </body>
+</html>
