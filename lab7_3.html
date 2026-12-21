@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Робота з елементом canvas</title>
+    </head>
+    <body>
+        <h1>Застосування цикла for для пошуку контактів та малювання кіл в canvas</h1>
+        <h3>Малювання випадкових кіл в елементі canvas</h3>
+        <canvas></canvas><br>
+        <button id="createcircle">Випадкові кола</button>
+        <h3>Пошук контактів в списку контактів</h3>
+        <p id="contactsList"></p>
+        <label>Пошук за іменем контакту:</label>
+        <input type="text" id="search"><br>
+        <button id="search_num">Пошук номера телефона</button>
+        <p id="searchResult"></p>
+        <script>
+            const canvas = document.querySelector("canvas");
+            const ctx = canvas.getContext('2d');
+            canvas.width = document.body.clientWidth;              
+            canvas.height = document.documentElement.clientHeight / 2;
+            function random(number) {
+                return Math.floor(Math.random()*number);
+            }
+            document.getElementById('createcircle').onclick = function() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const count_circle = 100;
+                const radius = 50;
+                for (let i = 0; i < count_circle; i++) {
+                    ctx.beginPath();
+                    ctx.fillStyle = "rgba(255, 0, 0, 0.5)";
+                    const x = random(canvas.width);
+                    const y = random(canvas.height);
+                    const r = random(radius);
+                    ctx.arc(x, y, r, 0, 2*Math.PI);
+                    ctx.fill();
+                }
+            };
+            const contacts = [
+                "Петренко:0662345687",
+                "Іванов:0502342198",
+                "Сідоров:0986754573",
+                "Дубінін:0996780243",
+                "Шевченко:0667843217"
+            ];
+            let names = "";
+            for (let i = 0; i < contacts.length; i++) {
+                names += contacts[i].split(":")[0];
+                if (i < contacts.length - 1) {
+                    names += ", ";
+                }
+            }
+            document.getElementById("contactsList").textContent = "Список контактів: " + names + ".";
+            
+            document.getElementById('search_num').addEventListener("click", () => {
+                const search_name = document.getElementById('search').value.trim();
+                const result = document.getElementById('searchResult');
+                for (let i = 0; i < contacts.length; i++) {
+                    let split = contacts[i].split(":");
+                    if (split[0] === search_name ) {
+                        result.textContent = split[0] + " має телефонний номер " + split[1] + ".";
+                        break;
+                    }
+                    else {
+                        result.textContent = "Контакт не знайдено.";
+                    }
+                }
+            });
+        </script>
+    </body>
+</html>
